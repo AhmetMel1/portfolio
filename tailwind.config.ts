@@ -12,6 +12,7 @@ const config = {
   theme: {
     fontFamily: {
       sans: ['var(--font-sans)'],
+      display: ['var(--font-display)', 'var(--font-sans)'],
     },
     container: {
       center: true,
@@ -50,6 +51,10 @@ const config = {
         popover: {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
+        },
+        brand: {
+          DEFAULT: 'hsl(var(--brand))',
+          foreground: 'hsl(var(--brand-foreground))',
         },
         card: {
           DEFAULT: 'hsl(var(--card))',

@@ -15,6 +15,7 @@ import {
 } from '@/components/dialog';
 import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
+import LanguageSwitcher from '@/components/language-switcher';
 import ThemeToggle from '@/components/theme-toggle';
 import { links } from '@/lib/data';
 
@@ -52,15 +53,14 @@ export default function Header() {
       animate={{ y: 0, opacity: 1 }}
       className="fixed inset-x-0 top-4 z-50 flex justify-center sm:top-6"
     >
-      <div className="border-border/50 bg-background/70 mx-auto w-fit rounded-full border p-4 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl">
+      <div className="border-border/50 bg-background/70 mx-auto flex w-fit items-center gap-2 rounded-full border p-2 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl sm:p-3">
         <Dialog open={open} onOpenChange={setOpen}>
-          <div className="flex items-center gap-2 sm:hidden">
+          <div className="flex items-center gap-2 md:hidden">
             <DialogTrigger asChild>
-              <Button variant="secondary" size="lg" className="rounded-full">
+              <Button variant="secondary" className="rounded-full">
                 {dict.nav.menu} <Icons.chevronDown className="ml-2 size-4" />
               </Button>
             </DialogTrigger>
-            <ThemeToggle />
           </div>
 
           <DialogContent className="top-1/2 max-h-screen w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl text-center">
@@ -91,13 +91,13 @@ export default function Header() {
           </DialogContent>
         </Dialog>
 
-        <nav className="text-muted-foreground hidden text-sm sm:block">
+        <nav className="text-muted-foreground hidden text-sm md:block">
           <ul className="flex items-center gap-1">
             {links.map(({ id, hash }) => (
               <li key={id}>
                 <Link
                   href={hash}
-                  className="hover:text-foreground relative px-4 py-2 transition-colors"
+                  className="hover:text-foreground relative px-3 py-2 transition-colors lg:px-4"
                   onClick={() => {
                     setActiveSection(id);
                     setTimeOfLastClick(Date.now());
@@ -120,6 +120,11 @@ export default function Header() {
             ))}
           </ul>
         </nav>
+
+        <div className="border-border/60 flex items-center gap-2 border-l pl-2">
+          <LanguageSwitcher />
+          <ThemeToggle className="size-9 rounded-full" />
+        </div>
       </div>
     </motion.header>
   );

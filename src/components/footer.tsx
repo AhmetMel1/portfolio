@@ -12,6 +12,7 @@ export default function Footer() {
       <Button
         variant="link"
         className="text-foreground h-auto p-0 font-semibold"
+        asChild
       >
         <a
           href="https://github.com/AhmetMel1"

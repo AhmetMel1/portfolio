@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 import { useI18n } from '@/components/i18n-provider';
-import { Icons } from '@/components/icons';
 import { SectionHeading } from '@/components/section-heading';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { formatDateRange } from '@/i18n/format';
@@ -16,68 +16,75 @@ export const Experience = () => {
   return (
     <section ref={ref} id="experience" className="my-28 w-full scroll-mt-28">
       <SectionHeading
+        index={3}
         heading={dict.experience.heading}
         content={dict.experience.content}
       />
 
-      <div className="mx-auto grid max-w-5xl gap-5">
+      <ol className="border-border relative ml-6 max-w-4xl border-l sm:mx-auto">
         {experiencesData.map(
-          ({ id, company, url, urlLabel, start, end }, index) => {
+          ({ id, logo, company, url, urlLabel, start, end }, index) => {
             const { role, bullets } = dict.experience.items[id];
+            const current = end === null;
 
             return (
-              <motion.article
+              <motion.li
                 key={id}
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.08 }}
                 viewport={{ once: true }}
-                className="border-border/60 bg-background/80 rounded-3xl border p-6 shadow-[0_10px_40px_rgba(0,0,0,0.04)] backdrop-blur"
+                className="relative pb-14 pl-8 last:pb-0 sm:pl-12"
               >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="flex min-w-0 gap-4">
-                    <div className="bg-primary/10 text-primary flex size-12 shrink-0 items-center justify-center rounded-2xl">
-                      <Icons.briefcase />
-                    </div>
+                {/* Timeline marker: company logo sitting on the line. */}
+                <div className="border-border bg-background absolute -left-6 top-0 flex size-12 items-center justify-center overflow-hidden rounded-2xl border shadow-sm">
+                  <Image src={logo} alt="" width={28} height={28} />
+                </div>
 
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-semibold tracking-tight">
-                        {company}
-                      </h3>
-                      <p className="text-muted-foreground mt-1 text-sm font-medium">
-                        {role}
-                        {url && (
-                          <>
-                            {' · '}
-                            <a
-                              href={url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-primary underline-offset-4 hover:underline"
-                            >
-                              {urlLabel}
-                            </a>
-                          </>
-                        )}
-                      </p>
-                    </div>
+                <div className="flex flex-col gap-2 pl-4 sm:flex-row sm:items-start sm:justify-between sm:pl-2">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-xl font-semibold tracking-tight">
+                      {company}
+                    </h3>
+                    <p className="text-muted-foreground mt-1 text-sm font-medium">
+                      {role}
+                      {url && (
+                        <>
+                          {' · '}
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-brand underline-offset-4 hover:underline"
+                          >
+                            {urlLabel}
+                          </a>
+                        </>
+                      )}
+                    </p>
                   </div>
 
-                  <div className="text-muted-foreground shrink-0 text-sm font-medium sm:text-right">
+                  <div
+                    className={
+                      current
+                        ? 'border-border/60 bg-muted/60 text-foreground w-fit shrink-0 rounded-full border px-3 py-1 text-xs font-semibold'
+                        : 'text-muted-foreground shrink-0 py-1 text-sm font-medium'
+                    }
+                  >
                     {formatDateRange(start, end, dict)}
                   </div>
                 </div>
 
-                <ul className="text-muted-foreground marker:text-primary/60 mt-5 list-disc space-y-2 pl-5 text-sm leading-7 sm:ml-16">
+                <ul className="text-muted-foreground marker:text-brand/60 mt-4 list-disc space-y-2 pl-9 text-sm leading-7 sm:pl-7">
                   {bullets.map((bullet) => (
                     <li key={bullet}>{bullet}</li>
                   ))}
                 </ul>
-              </motion.article>
+              </motion.li>
             );
           }
         )}
-      </div>
+      </ol>
     </section>
   );
 };

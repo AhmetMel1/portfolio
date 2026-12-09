@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 
 import { ActiveSectionProvider } from '@/components/active-section-provider';
 import { I18nProvider } from '@/components/i18n-provider';
+import { MotionProvider } from '@/components/motion-provider';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/toaster';
 import { defaultLocale, isLocale, locales } from '@/i18n/config';
@@ -48,6 +49,11 @@ export const generateMetadata = ({ params }: TParams): Metadata => {
       description: meta.description,
       locale: params.lang === 'tr' ? 'tr_TR' : 'en_US',
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+    },
     icons: {
       icon: '/favicon/favicon.ico',
       shortcut: '/favicon/favicon-16x16.png',
@@ -69,10 +75,12 @@ const RootLayout = ({ children, params }: PropsWithChildren<TParams>) => {
       <body className={cn('min-h-screen font-sans', fonts)}>
         <I18nProvider locale={params.lang} dict={dict}>
           <ThemeProvider attribute="class">
-            <ActiveSectionProvider>
-              {children}
-              <Toaster position="bottom-left" />
-            </ActiveSectionProvider>
+            <MotionProvider>
+              <ActiveSectionProvider>
+                {children}
+                <Toaster position="bottom-left" />
+              </ActiveSectionProvider>
+            </MotionProvider>
           </ThemeProvider>
         </I18nProvider>
       </body>

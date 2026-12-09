@@ -7,7 +7,7 @@ import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 
 export default function ThemeToggle({ className }: ButtonProps) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const { dict } = useI18n();
 
   return (
@@ -16,7 +16,7 @@ export default function ThemeToggle({ className }: ButtonProps) {
       variant="secondary"
       size="icon"
       aria-label={dict.common.themeToggle}
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
       <Icons.sun className="size-5 dark:hidden" />
       <Icons.moon className="hidden size-5 dark:block" />

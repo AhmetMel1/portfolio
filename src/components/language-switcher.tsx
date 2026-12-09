@@ -8,13 +8,15 @@ import { cn } from '@/lib/utils';
 
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
 
-/** Display order of the toggle (top to bottom): TR, EN. */
+/** Display order of the toggle: TR, EN. */
 const displayOrder: Locale[] = ['tr', 'en'];
 
 export default function LanguageSwitcher({
   className,
+  orientation = 'horizontal',
 }: {
   className?: string;
+  orientation?: 'horizontal' | 'vertical';
 }) {
   const { locale, dict } = useI18n();
   const { activeSection } = useActiveSection();
@@ -38,7 +40,8 @@ export default function LanguageSwitcher({
       role="group"
       aria-label={dict.nav.language}
       className={cn(
-        'border-border/60 bg-muted/60 flex flex-col items-center gap-1 rounded-full border p-1 text-xs font-semibold',
+        'border-border/60 bg-muted/60 flex items-center gap-1 rounded-full border p-1 text-xs font-semibold',
+        orientation === 'vertical' && 'flex-col',
         className
       )}
     >

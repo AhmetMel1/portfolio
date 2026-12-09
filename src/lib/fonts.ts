@@ -1,8 +1,14 @@
-import { Inter } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 
+// latin-ext covers Turkish characters (ğ, ş, ı, İ).
 const fontSans = Inter({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   variable: '--font-sans',
 });
 
-export const fonts = [fontSans.variable];
+const fontDisplay = Space_Grotesk({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-display',
+});
+
+export const fonts = [fontSans.variable, fontDisplay.variable];

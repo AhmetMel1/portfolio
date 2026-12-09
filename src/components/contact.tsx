@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import Loader from './loader';
 
 import { Button } from '@/components/button';
+import { Card, cardClassName } from '@/components/card';
 import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 import { SectionHeading } from '@/components/section-heading';
@@ -57,13 +58,14 @@ export default function Contact() {
       viewport={{ once: true }}
     >
       <SectionHeading
+        index={4}
         heading={dict.contact.heading}
         content={dict.contact.content}
       />
 
       <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="border-border/60 bg-background/80 rounded-3xl border p-6 shadow-[0_10px_40px_rgba(0,0,0,0.04)] backdrop-blur sm:p-8">
-          <h3 className="text-xl font-semibold tracking-tight">
+        <Card className="p-6 sm:p-8">
+          <h3 className="font-display text-xl font-semibold tracking-tight">
             {dict.contact.cardTitle}
           </h3>
           <p className="text-muted-foreground mt-4 text-sm leading-7">
@@ -72,7 +74,7 @@ export default function Contact() {
 
           <a
             href="mailto:ahmet.melih0056@gmail.com"
-            className="text-primary mt-5 inline-flex items-center text-sm font-medium underline underline-offset-4"
+            className="text-brand mt-5 inline-flex items-center text-sm font-medium underline underline-offset-4"
           >
             ahmet.melih0056@gmail.com
           </a>
@@ -87,11 +89,11 @@ export default function Contact() {
               </div>
             ))}
           </div>
-        </div>
+        </Card>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="border-border/60 bg-background/80 rounded-3xl border p-6 shadow-[0_10px_40px_rgba(0,0,0,0.04)] backdrop-blur sm:p-8"
+          className={cn(cardClassName, 'p-6 sm:p-8')}
         >
           <div className="space-y-5">
             <div>

@@ -21,7 +21,6 @@ export const en = {
   },
 
   common: {
-    section: 'Section',
     close: 'Close',
     themeToggle: 'Toggle theme',
   },
@@ -64,6 +63,7 @@ export const en = {
   intro: {
     role: 'Full Stack Developer',
     photoAlt: 'Ahmet Melih Temiz',
+    tagline: 'I turn ideas into fast, reliable and scalable web products.',
     letsTalk: 'Let’s talk',
     downloadCv: 'Download CV',
     linkedin: 'LinkedIn',
@@ -111,44 +111,88 @@ export const en = {
     categories: [
       {
         name: 'Languages',
-        items: 'TypeScript, JavaScript, Java, C#',
+        items: ['TypeScript', 'JavaScript', 'Java', 'C#'],
       },
       {
         name: 'Backend',
-        items:
-          'Node.js, Express.js, NestJS, Spring Boot, REST APIs, WebSocket (Socket.io), BullMQ',
+        items: [
+          'Node.js',
+          'Express.js',
+          'NestJS',
+          'Spring Boot',
+          'REST APIs',
+          'WebSocket (Socket.io)',
+          'BullMQ',
+        ],
       },
       {
         name: 'Frontend',
-        items:
-          'React, Next.js, Redux Toolkit, Tailwind CSS, PrimeReact, D3, Recharts',
+        items: [
+          'React',
+          'Next.js',
+          'Redux Toolkit',
+          'Tailwind CSS',
+          'PrimeReact',
+          'D3',
+          'Recharts',
+        ],
       },
       {
         name: 'Databases',
-        items: 'SQL (PostgreSQL), MongoDB, Redis, Elasticsearch, Drizzle ORM',
+        items: [
+          'SQL (PostgreSQL)',
+          'MongoDB',
+          'Redis',
+          'Elasticsearch',
+          'Drizzle ORM',
+        ],
       },
       {
         name: 'AI & LLM',
-        items:
-          'OpenAI API, LLM integration; AI-assisted development with Claude Code, GitHub Copilot, ChatGPT/Codex',
+        items: [
+          'OpenAI API',
+          'LLM integration',
+          'Claude Code',
+          'GitHub Copilot',
+          'ChatGPT / Codex',
+        ],
       },
       {
         name: 'Integrations',
-        items:
-          'OKX API, iyzico, PayTR, Trendyol API, Firebase, OneSignal, AWS S3, viem, Moralis',
+        items: [
+          'OKX API',
+          'iyzico',
+          'PayTR',
+          'Trendyol API',
+          'Firebase',
+          'OneSignal',
+          'AWS S3',
+          'viem',
+          'Moralis',
+        ],
       },
       {
         name: 'Architecture',
-        items:
-          'Microservices, message queues, monorepo, modular application design',
+        items: [
+          'Microservices',
+          'Message queues',
+          'Monorepo',
+          'Modular application design',
+        ],
       },
       {
         name: 'Cloud & DevOps',
-        items: 'AWS (S3), Docker, CI/CD (GitHub Actions), PM2, Sentry',
+        items: [
+          'AWS (S3)',
+          'Docker',
+          'CI/CD (GitHub Actions)',
+          'PM2',
+          'Sentry',
+        ],
       },
       {
         name: 'Practices & Tools',
-        items: 'Git, GitHub, Agile, Scrum, code review',
+        items: ['Git', 'GitHub', 'Agile', 'Scrum', 'Code review'],
       },
     ],
   },
@@ -167,7 +211,12 @@ export const en = {
     code: 'Code',
     codeAria: 'Open source code on GitHub',
     coDeveloped: 'co-developed',
+    packagesHeading: 'Open-source npm packages',
     items: {
+      fline9: {
+        description:
+          'A real-time social network for car and motorcycle enthusiasts (iOS/Android) with 3,500+ monthly active users; I built most of the website.',
+      },
       gormekLazim: {
         description:
           'An e-commerce platform that focuses on user experience and includes many different services.',
@@ -193,9 +242,6 @@ export const en = {
         description:
           'Npm package for sending email with html using nodemailer.',
         downloads: 'about 1,370 downloads',
-      },
-      amplify: {
-        description: 'Basic Amplify app with ReactJS and AWS Amplify.',
       },
       artiCareer: {
         description:

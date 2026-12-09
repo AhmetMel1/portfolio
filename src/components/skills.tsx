@@ -2,7 +2,10 @@
 
 import { motion } from 'framer-motion';
 
+import { Card } from '@/components/card';
 import { useI18n } from '@/components/i18n-provider';
+
+const MotionCard = motion(Card);
 
 const fadeInAnimationVariants = {
   initial: {
@@ -22,29 +25,36 @@ export const Skills = () => {
   const { dict } = useI18n();
 
   return (
-    <div className="mx-auto mt-10 max-w-5xl">
-      <h3 className="mb-5 text-center text-lg font-semibold tracking-tight">
+    <div className="mx-auto mt-14 max-w-5xl">
+      <h3 className="font-display mb-6 text-center text-xl font-semibold tracking-tight">
         {dict.skills.heading}
       </h3>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {dict.skills.categories.map(({ name, items }, index) => (
-          <motion.li
+          <MotionCard
             key={name}
             variants={fadeInAnimationVariants}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
             custom={index}
-            className="border-border/60 bg-background/80 rounded-2xl border p-5 shadow-sm backdrop-blur"
+            className="rounded-2xl p-5"
           >
-            <div className="text-primary text-sm font-semibold">{name}</div>
-            <p className="text-muted-foreground mt-2 text-sm leading-6">
-              {items}
-            </p>
-          </motion.li>
+            <h4 className="text-brand text-sm font-semibold">{name}</h4>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {items.map((item) => (
+                <li
+                  key={item}
+                  className="border-border/60 bg-muted/50 rounded-full border px-2.5 py-0.5 text-xs font-medium"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </MotionCard>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };

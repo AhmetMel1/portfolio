@@ -13,9 +13,25 @@ export const links = [
 
 export type YearMonth = { year: number; month?: number };
 
+/**
+ * `kind: 'package'` items are listed compactly under the npm packages heading;
+ * everything else is a project card.
+ */
 export const projectsData = [
   {
+    id: 'fline9',
+    kind: 'project',
+    image: '/projects/fline9.png',
+    title: 'FLine9',
+    technologies: ['Next.js', 'React', 'TypeScript', 'SEO'],
+    links: {
+      preview: 'https://fline9.com',
+      github: '',
+    },
+  },
+  {
     id: 'gormekLazim',
+    kind: 'project',
     image: '/projects/gormek-lazim.png',
     title: 'Görmek Lazım',
     technologies: ['Node.js', 'TypeScript', 'iyzico', 'Trendyol API'],
@@ -26,6 +42,7 @@ export const projectsData = [
   },
   {
     id: 'pusula',
+    kind: 'project',
     image: '/projects/pusula.png',
     title: 'Pusula Koçluk',
     technologies: ['NextJS', 'TypeScript', 'Tailwind CSS'],
@@ -36,6 +53,7 @@ export const projectsData = [
   },
   {
     id: 'brosmen',
+    kind: 'project',
     image: '/projects/bros.png',
     title: 'Brosmen',
     technologies: ['NestJS', 'TypeScript', 'Tailwind CSS'],
@@ -46,6 +64,7 @@ export const projectsData = [
   },
   {
     id: 'okxApiConnect',
+    kind: 'package',
     image: '/projects/npm.png',
     title: 'OKX API Connect',
     technologies: ['NodeJS', 'TypeScript'],
@@ -57,6 +76,7 @@ export const projectsData = [
   },
   {
     id: 'netgsmSmsSender',
+    kind: 'package',
     image: '/projects/npm.png',
     title: 'NetGSM SMS Service',
     technologies: ['NodeJS', 'TypeScript'],
@@ -67,6 +87,7 @@ export const projectsData = [
   },
   {
     id: 'htmlMailSender',
+    kind: 'package',
     image: '/projects/npm.png',
     title: 'Email Sender',
     technologies: ['NodeJS', 'TypeScript'],
@@ -77,17 +98,8 @@ export const projectsData = [
     coDeveloped: true,
   },
   {
-    id: 'amplify',
-    image: '/projects/amplify.png',
-    title: 'Basic Amplify App With React',
-    technologies: ['React', 'TypeScript', 'AWS Amplify'],
-    links: {
-      preview: 'https://aws-amplify-react.vercel.app/',
-      github: 'https://github.com/AhmetMel1/aws-amplify-react',
-    },
-  },
-  {
     id: 'artiCareer',
+    kind: 'project',
     image: '/projects/artiCareerLogo.png',
     title: 'Arti Career',
     technologies: ['NestJS', 'TypeScript', 'MongoDb', 'ChatGPT'],
@@ -99,6 +111,7 @@ export const projectsData = [
   },
   {
     id: 'exchange',
+    kind: 'project',
     image: '/projects/balanceLogo.png',
     title: 'Exchange',
     technologies: ['Spring Boot', 'ReactJS', 'PostgreSQL', 'Redis', 'MongoDb'],
@@ -110,6 +123,7 @@ export const projectsData = [
   },
   {
     id: 'idoLaunchpad',
+    kind: 'project',
     image: '/projects/balanceLogo.png',
     title: 'IDO Launchpad',
     technologies: ['NestJS', 'ReactJS', 'TypeScript', 'Ethers', 'MongoDb'],
@@ -121,6 +135,7 @@ export const projectsData = [
   },
   {
     id: 'nftMarketplace',
+    kind: 'project',
     image: '/projects/balanceLogo.png',
     title: 'NFT Marketplace',
     technologies: ['NodeJS', 'NextJs', 'TypeScript', 'Ethers', 'MongoDb'],
@@ -138,6 +153,7 @@ export type ProjectId = (typeof projectsData)[number]['id'];
 export const experiencesData = [
   {
     id: 'fline9',
+    logo: '/projects/fline9.png',
     company: 'FLine9',
     url: 'https://fline9.com',
     urlLabel: 'fline9.com',
@@ -146,6 +162,7 @@ export const experiencesData = [
   },
   {
     id: 'gormekLazim',
+    logo: '/projects/gormek-lazim.png',
     company: 'Görmek Lazım',
     url: 'https://gormeklazim.com',
     urlLabel: 'gormeklazim.com',
@@ -154,6 +171,7 @@ export const experiencesData = [
   },
   {
     id: 'balanceNetwork',
+    logo: '/projects/balanceLogo.png',
     company: 'Balance Network',
     url: null,
     urlLabel: null,
@@ -162,6 +180,7 @@ export const experiencesData = [
   },
 ] as const satisfies readonly {
   id: string;
+  logo: string;
   company: string;
   url: string | null;
   urlLabel: string | null;

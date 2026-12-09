@@ -13,7 +13,6 @@ export const tr: Dictionary = {
   },
 
   common: {
-    section: 'Bölüm',
     close: 'Kapat',
     themeToggle: 'Temayı değiştir',
   },
@@ -56,6 +55,8 @@ export const tr: Dictionary = {
   intro: {
     role: 'Full Stack Developer',
     photoAlt: 'Ahmet Melih Temiz',
+    tagline:
+      'Fikirleri hızlı, güvenilir ve ölçeklenebilir web ürünlerine dönüştürüyorum.',
     letsTalk: 'Konuşalım',
     downloadCv: "CV'yi İndir",
     linkedin: 'LinkedIn',
@@ -102,44 +103,88 @@ export const tr: Dictionary = {
     categories: [
       {
         name: 'Diller',
-        items: 'TypeScript, JavaScript, Java, C#',
+        items: ['TypeScript', 'JavaScript', 'Java', 'C#'],
       },
       {
         name: 'Backend',
-        items:
-          'Node.js, Express.js, NestJS, Spring Boot, REST API, WebSocket (Socket.io), BullMQ',
+        items: [
+          'Node.js',
+          'Express.js',
+          'NestJS',
+          'Spring Boot',
+          'REST API',
+          'WebSocket (Socket.io)',
+          'BullMQ',
+        ],
       },
       {
         name: 'Frontend',
-        items:
-          'React, Next.js, Redux Toolkit, Tailwind CSS, PrimeReact, D3, Recharts',
+        items: [
+          'React',
+          'Next.js',
+          'Redux Toolkit',
+          'Tailwind CSS',
+          'PrimeReact',
+          'D3',
+          'Recharts',
+        ],
       },
       {
         name: 'Veritabanı',
-        items: 'SQL (PostgreSQL), MongoDB, Redis, Elasticsearch, Drizzle ORM',
+        items: [
+          'SQL (PostgreSQL)',
+          'MongoDB',
+          'Redis',
+          'Elasticsearch',
+          'Drizzle ORM',
+        ],
       },
       {
         name: 'Yapay Zekâ & LLM',
-        items:
-          'OpenAI API, LLM entegrasyonu; Claude Code, GitHub Copilot, ChatGPT/Codex ile yapay zekâ destekli geliştirme',
+        items: [
+          'OpenAI API',
+          'LLM entegrasyonu',
+          'Claude Code',
+          'GitHub Copilot',
+          'ChatGPT / Codex',
+        ],
       },
       {
         name: 'Entegrasyonlar',
-        items:
-          'OKX API, iyzico, PayTR, Trendyol API, Firebase, OneSignal, AWS S3, viem, Moralis',
+        items: [
+          'OKX API',
+          'iyzico',
+          'PayTR',
+          'Trendyol API',
+          'Firebase',
+          'OneSignal',
+          'AWS S3',
+          'viem',
+          'Moralis',
+        ],
       },
       {
         name: 'Mimari',
-        items:
-          'Mikroservisler, mesaj kuyrukları, monorepo, modüler uygulama tasarımı',
+        items: [
+          'Mikroservisler',
+          'Mesaj kuyrukları',
+          'Monorepo',
+          'Modüler uygulama tasarımı',
+        ],
       },
       {
         name: 'Bulut & DevOps',
-        items: 'AWS (S3), Docker, CI/CD (GitHub Actions), PM2, Sentry',
+        items: [
+          'AWS (S3)',
+          'Docker',
+          'CI/CD (GitHub Actions)',
+          'PM2',
+          'Sentry',
+        ],
       },
       {
         name: 'Yöntem & Araçlar',
-        items: 'Git, GitHub, Agile, Scrum, kod incelemesi (code review)',
+        items: ['Git', 'GitHub', 'Agile', 'Scrum', 'Kod incelemesi'],
       },
     ],
   },
@@ -158,7 +203,12 @@ export const tr: Dictionary = {
     code: 'Kod',
     codeAria: "Kaynak kodunu GitHub'da aç",
     coDeveloped: 'ortak geliştirme',
+    packagesHeading: 'Açık kaynak npm paketleri',
     items: {
+      fline9: {
+        description:
+          'Araba ve motosiklet tutkunlarına yönelik, aylık 3.500+ aktif kullanıcıya sahip gerçek zamanlı sosyal ağ (iOS/Android); web sitesinin büyük kısmını ben geliştirdim.',
+      },
       gormekLazim: {
         description:
           'Kullanıcı deneyimine odaklanan ve birçok farklı hizmeti bir arada sunan bir e-ticaret platformu.',
@@ -184,10 +234,6 @@ export const tr: Dictionary = {
         description:
           'Nodemailer kullanarak HTML içerikli e-posta göndermek için npm paketi.',
         downloads: 'yaklaşık 1.370 indirme',
-      },
-      amplify: {
-        description:
-          'ReactJS ve AWS Amplify ile geliştirilmiş temel bir Amplify uygulaması.',
       },
       artiCareer: {
         description:

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 
+import { Card } from '@/components/card';
 import { useI18n } from '@/components/i18n-provider';
 import { SectionHeading } from '@/components/section-heading';
 import { Skills } from '@/components/skills';
@@ -9,8 +10,34 @@ import { useSectionInView } from '@/hooks/use-section-in-view';
 import { formatDateRange } from '@/i18n/format';
 import { educationData, trainingData } from '@/lib/data';
 
-const cardClassName =
-  'border-border/60 bg-background/70 rounded-2xl border p-4';
+type TTimelineItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+};
+
+/** A plain list with a left rule, so the side panel is not cards in a card. */
+const InfoList = ({
+  heading,
+  items,
+}: {
+  heading: string;
+  items: TTimelineItem[];
+}) => (
+  <div>
+    <h3 className="mb-3 text-sm font-semibold">{heading}</h3>
+    <ul className="border-border space-y-4 border-l-2 pl-4 text-sm leading-6">
+      {items.map(({ id, title, subtitle, date }) => (
+        <li key={id}>
+          <div className="font-medium">{title}</div>
+          <div className="text-muted-foreground">{subtitle}</div>
+          <div className="text-muted-foreground mt-0.5 text-xs">{date}</div>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 export default function About() {
   const { ref } = useSectionInView('about');
@@ -27,72 +54,53 @@ export default function About() {
       transition={{ duration: 0.45 }}
       viewport={{ once: true }}
     >
-      <SectionHeading heading={about.heading} />
+      <SectionHeading index={1} heading={about.heading} />
 
       <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="border-border/60 bg-background/70 rounded-3xl border p-6 shadow-[0_10px_40px_rgba(0,0,0,0.04)] backdrop-blur sm:p-8">
+        <Card className="p-6 sm:p-8">
           <p className="text-muted-foreground text-sm leading-8 sm:text-base">
             {about.summary}
           </p>
-        </div>
+        </Card>
 
-        <div className="from-primary/10 via-background to-background border-border/60 space-y-6 rounded-3xl border bg-gradient-to-br p-6 shadow-[0_10px_40px_rgba(0,0,0,0.04)] sm:p-8">
-          <div>
-            <h3 className="mb-3 text-sm font-semibold">
-              {about.education.heading}
-            </h3>
-            <ul className="space-y-3 text-sm leading-6">
-              {educationData.map(({ id, start, end }) => (
-                <li key={id} className={cardClassName}>
-                  <div className="font-medium">
-                    {about.education.items[id].school}
-                  </div>
-                  <div className="text-muted-foreground">
-                    {about.education.items[id].program}
-                  </div>
-                  <div className="text-muted-foreground mt-1 text-xs">
-                    {formatDateRange(start, end, dict)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <Card className="space-y-7 p-6 sm:p-8">
+          <InfoList
+            heading={about.education.heading}
+            items={educationData.map(({ id, start, end }) => ({
+              id,
+              title: about.education.items[id].school,
+              subtitle: about.education.items[id].program,
+              date: formatDateRange(start, end, dict),
+            }))}
+          />
 
-          <div>
-            <h3 className="mb-3 text-sm font-semibold">
-              {about.training.heading}
-            </h3>
-            <ul className="space-y-3 text-sm leading-6">
-              {trainingData.map(({ id, start, end }) => (
-                <li key={id} className={cardClassName}>
-                  <div className="font-medium">
-                    {about.training.items[id].school}
-                  </div>
-                  <div className="text-muted-foreground">
-                    {about.training.items[id].program}
-                  </div>
-                  <div className="text-muted-foreground mt-1 text-xs">
-                    {formatDateRange(start, end, dict)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <InfoList
+            heading={about.training.heading}
+            items={trainingData.map(({ id, start, end }) => ({
+              id,
+              title: about.training.items[id].school,
+              subtitle: about.training.items[id].program,
+              date: formatDateRange(start, end, dict),
+            }))}
+          />
 
           <div>
             <h3 className="mb-3 text-sm font-semibold">
               {about.languages.heading}
             </h3>
-            <ul className={`${cardClassName} space-y-1 text-sm leading-6`}>
+            <ul className="flex flex-wrap gap-2 text-sm">
               {about.languages.items.map(({ name, level }) => (
-                <li key={name}>
+                <li
+                  key={name}
+                  className="border-border/60 bg-muted/50 rounded-full border px-3 py-1"
+                >
                   <span className="font-medium">{name}</span>{' '}
-                  <span className="text-muted-foreground">({level})</span>
+                  <span className="text-muted-foreground">· {level}</span>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
+        </Card>
       </div>
 
       <Skills />
