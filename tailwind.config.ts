@@ -9,6 +9,11 @@ const config = {
     './src/**/*.{ts,tsx}',
   ],
   prefix: '',
+  future: {
+    // Only apply hover styles on devices that can hover, so cards and buttons
+    // don't stay "lifted" after a tap on touch screens.
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     fontFamily: {
       sans: ['var(--font-sans)'],
