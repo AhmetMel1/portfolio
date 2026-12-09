@@ -11,11 +11,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/dialog';
+import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 import { projectsData } from '@/lib/data';
 
 type TProject = (typeof projectsData)[number];
-type TProjectExt = TProject & { disabled?: boolean; reason?: string };
+type TProjectExt = TProject & { disabled?: boolean; coDeveloped?: boolean };
 
 type TProps = {
   project: TProject;
@@ -37,8 +38,10 @@ const fadeInAnimationVariants = {
 };
 
 export const Project = ({ project, index }: TProps) => {
-  const { image, title, description, technologies, links, disabled, reason } =
+  const { id, image, title, technologies, links, disabled, coDeveloped } =
     project as TProjectExt;
+  const { dict } = useI18n();
+  const { description, downloads } = dict.projects.items[id];
 
   return (
     <motion.article
@@ -55,12 +58,12 @@ export const Project = ({ project, index }: TProps) => {
 
       {disabled && (
         <span className="absolute right-4 top-4 z-10 rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-500">
-          Past Work
+          {dict.projects.pastWork}
         </span>
       )}
 
       <div className="bg-muted/70 border-border/60 mb-5 flex size-14 items-center justify-center rounded-2xl border">
-        <Image src={image} alt={`${title} image`} width={30} height={30} />
+        <Image src={image} alt={title} width={30} height={30} />
       </div>
 
       <div className="relative flex h-full flex-col">
@@ -69,6 +72,13 @@ export const Project = ({ project, index }: TProps) => {
           <p className="text-muted-foreground mt-3 text-sm leading-7">
             {description}
           </p>
+          {(downloads || coDeveloped) && (
+            <p className="text-primary/90 mt-3 text-xs font-medium">
+              {[downloads, coDeveloped && dict.projects.coDeveloped]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          )}
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
@@ -89,7 +99,7 @@ export const Project = ({ project, index }: TProps) => {
                 <DialogTrigger asChild>
                   <Button variant="outline" className="rounded-xl px-5">
                     <Icons.info className="mr-2 size-4" />
-                    Details
+                    {dict.projects.details}
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="max-w-md rounded-3xl p-6">
@@ -97,7 +107,7 @@ export const Project = ({ project, index }: TProps) => {
                     <DialogTitle>{title}</DialogTitle>
                   </DialogHeader>
                   <p className="text-muted-foreground text-sm leading-7">
-                    {reason}
+                    {dict.projects.pastWorkReason}
                   </p>
                   <a
                     href={links.preview}
@@ -105,7 +115,7 @@ export const Project = ({ project, index }: TProps) => {
                     rel="noopener noreferrer"
                     className="text-primary mt-2 inline-block text-sm font-medium underline underline-offset-4"
                   >
-                    Visit related link
+                    {dict.projects.visitRelated}
                   </a>
                 </DialogContent>
               </Dialog>
@@ -114,12 +124,12 @@ export const Project = ({ project, index }: TProps) => {
                 <Button variant="outline" asChild className="rounded-xl px-5">
                   <a
                     href={links?.preview}
-                    aria-label="preview project"
+                    aria-label={dict.projects.livePreviewAria}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <Icons.preview className="mr-2 size-4" />
-                    Live Preview
+                    {dict.projects.livePreview}
                   </a>
                 </Button>
 
@@ -131,12 +141,12 @@ export const Project = ({ project, index }: TProps) => {
                   >
                     <a
                       href={links.github}
-                      aria-label="github"
+                      aria-label={dict.projects.codeAria}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       <Icons.githubOutline className="mr-2 size-4" />
-                      Code
+                      {dict.projects.code}
                     </a>
                   </Button>
                 )}

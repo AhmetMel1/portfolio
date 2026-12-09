@@ -28,19 +28,9 @@ export const sendEmail = async ({
         subject: `New message from ${email}`,
         text: message,
       })
-      .then(() => {
-        return {
-          data: 'Email sent successfully!',
-        };
-      })
-      .catch(() => {
-        return {
-          error: 'Something went wrong!',
-        };
-      });
+      .then(() => ({ ok: true }))
+      .catch(() => ({ ok: false }));
   } catch (error) {
-    return {
-      error: 'Something went wrong!',
-    };
+    return { ok: false };
   }
 };

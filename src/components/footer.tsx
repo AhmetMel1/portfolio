@@ -1,6 +1,11 @@
+'use client';
+
 import { Button } from '@/components/button';
+import { useI18n } from '@/components/i18n-provider';
 
 export default function Footer() {
+  const { dict } = useI18n();
+
   return (
     <footer className="text-muted-foreground border-border/60 mt-10 w-full border-t py-8 text-center text-sm">
       © {new Date().getFullYear()}{' '}
@@ -16,7 +21,7 @@ export default function Footer() {
           Ahmet Melih Temiz
         </a>
       </Button>
-      . Crafted with care.
+      . {dict.footer.crafted}
     </footer>
   );
 }

@@ -1,8 +1,7 @@
 import { links } from '@/lib/data';
 
-export type SectionName = (typeof links)[number]['name'];
+export type SectionName = (typeof links)[number]['id'];
 
 export interface MailResponse {
-  data?: string;
-  error?: string;
+  ok: boolean;
 }

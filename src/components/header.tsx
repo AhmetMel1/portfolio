@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
@@ -13,19 +13,38 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/dialog';
+import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 import ThemeToggle from '@/components/theme-toggle';
 import { links } from '@/lib/data';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const didHandleInitialHash = useRef(false);
+  const { dict } = useI18n();
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSection();
 
   useEffect(() => {
-    window.history.replaceState({}, document.title, '/');
-    window.scroll(0, 0);
-  }, []);
+    // Run once per page load (React StrictMode invokes effects twice in dev).
+    if (didHandleInitialHash.current) return;
+    didHandleInitialHash.current = true;
+
+    const { hash, pathname } = window.location;
+    const section = links.find((link) => link.hash === hash);
+
+    // Arriving with a section hash (e.g. after switching language): go there.
+    // Otherwise start at the top, as before.
+    if (section) {
+      setActiveSection(section.id);
+      setTimeOfLastClick(Date.now());
+      document.querySelector(section.hash)?.scrollIntoView();
+    } else {
+      window.scroll(0, 0);
+    }
+
+    window.history.replaceState(null, document.title, pathname);
+  }, [setActiveSection, setTimeOfLastClick]);
 
   return (
     <motion.header
@@ -38,7 +57,7 @@ export default function Header() {
           <div className="flex items-center gap-2 sm:hidden">
             <DialogTrigger asChild>
               <Button variant="secondary" size="lg" className="rounded-full">
-                Menu <Icons.chevronDown className="ml-2 size-4" />
+                {dict.nav.menu} <Icons.chevronDown className="ml-2 size-4" />
               </Button>
             </DialogTrigger>
             <ThemeToggle />
@@ -47,23 +66,23 @@ export default function Header() {
           <DialogContent className="top-1/2 max-h-screen w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl text-center">
             <DialogHeader>
               <DialogTitle className="text-md self-start font-medium">
-                Navigation
+                {dict.nav.navigation}
               </DialogTitle>
             </DialogHeader>
             <nav>
               <ul>
-                {links.map(({ name, hash }) => (
+                {links.map(({ id, hash }) => (
                   <li
-                    key={name}
+                    key={id}
                     onClick={() => {
                       setOpen(false);
-                      setActiveSection(name);
+                      setActiveSection(id);
                       setTimeOfLastClick(Date.now());
                     }}
                     className="border-muted-foreground/20 py-3 text-sm [&:not(:last-child)]:border-b"
                   >
                     <Link className="block" href={hash}>
-                      {name}
+                      {dict.nav.links[id]}
                     </Link>
                   </li>
                 ))}
@@ -74,18 +93,18 @@ export default function Header() {
 
         <nav className="text-muted-foreground hidden text-sm sm:block">
           <ul className="flex items-center gap-1">
-            {links.map(({ name, hash }) => (
-              <li key={name}>
+            {links.map(({ id, hash }) => (
+              <li key={id}>
                 <Link
                   href={hash}
                   className="hover:text-foreground relative px-4 py-2 transition-colors"
                   onClick={() => {
-                    setActiveSection(name);
+                    setActiveSection(id);
                     setTimeOfLastClick(Date.now());
                   }}
                 >
-                  {name}
-                  {name === activeSection && (
+                  {dict.nav.links[id]}
+                  {id === activeSection && (
                     <motion.span
                       className="bg-muted border-border/50 absolute inset-0 -z-10 rounded-full border"
                       layoutId="activeSection"

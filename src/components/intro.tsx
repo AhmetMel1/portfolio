@@ -4,11 +4,14 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 import { Button } from '@/components/button';
+import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 import { useSectionInView } from '@/hooks/use-section-in-view';
+import { cvPaths } from '@/i18n/config';
 
 export default function Intro() {
-  const { ref } = useSectionInView('Home');
+  const { ref } = useSectionInView('home');
+  const { locale, dict } = useI18n();
 
   return (
     <section
@@ -25,7 +28,7 @@ export default function Intro() {
         <motion.div className="mb-4  grayscale transition duration-700 hover:scale-110 hover:filter-none">
           <motion.img
             src="/ahmetmelihtemiz.webp"
-            alt="Ahmet Melih Temiz"
+            alt={dict.intro.photoAlt}
             className="size-40 rounded-full sm:size-56"
             whileHover={{ scale: 1.04 }}
             transition={{ duration: 0.25 }}
@@ -39,7 +42,7 @@ export default function Intro() {
         transition={{ delay: 0.1 }}
         className="border-border/60 bg-background/70 text-muted-foreground mb-4 inline-flex items-center rounded-full border px-4 py-2 text-xs font-medium shadow-sm backdrop-blur sm:text-sm"
       >
-        Backend-Focused Full Stack Developer
+        {dict.intro.role}
       </motion.div>
 
       <motion.div
@@ -50,7 +53,7 @@ export default function Intro() {
       >
         <Button asChild size="lg" className="rounded-xl px-6">
           <Link href="#contact">
-            Let&apos;s talk <Icons.arrowRight className="ml-2 size-4" />
+            {dict.intro.letsTalk} <Icons.arrowRight className="ml-2 size-4" />
           </Link>
         </Button>
 
@@ -60,15 +63,15 @@ export default function Intro() {
           className="rounded-xl px-6"
           asChild
         >
-          <a href="/ahmetmelihtemiz.pdf" download>
-            Download CV <Icons.download className="ml-2 size-4" />
+          <a href={cvPaths[locale]} download>
+            {dict.intro.downloadCv} <Icons.download className="ml-2 size-4" />
           </a>
         </Button>
 
         <Button variant="secondary" size="icon" className="rounded-xl" asChild>
           <a
             href="https://www.linkedin.com/in/ahmet-melih-temiz/"
-            aria-label="Linkedin"
+            aria-label={dict.intro.linkedin}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -79,7 +82,7 @@ export default function Intro() {
         <Button variant="secondary" size="icon" className="rounded-xl" asChild>
           <a
             href="https://github.com/AhmetMel1"
-            aria-label="Github"
+            aria-label={dict.intro.github}
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -9,15 +9,19 @@ import { toast } from 'sonner';
 import Loader from './loader';
 
 import { Button } from '@/components/button';
+import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 import { SectionHeading } from '@/components/section-heading';
 import { useSectionInView } from '@/hooks/use-section-in-view';
 import { sendEmail } from '@/lib/email';
-import { formSchema, TFormSchema } from '@/lib/form-schema';
+import { formSchema, TFormErrorKey, TFormSchema } from '@/lib/form-schema';
 import { cn } from '@/lib/utils';
 
 export default function Contact() {
-  const { ref } = useSectionInView('Contact');
+  const { ref } = useSectionInView('contact');
+  const { dict } = useI18n();
+  const errorText = (key?: string) =>
+    key ? dict.contact.errors[key as TFormErrorKey] ?? key : undefined;
   const {
     register,
     handleSubmit,
@@ -30,15 +34,15 @@ export default function Contact() {
 
   const onSubmit = async (values: TFormSchema) => {
     setLoading(true);
-    const { data, error } = await sendEmail(values);
+    const { ok } = await sendEmail(values);
     setLoading(false);
 
-    if (error) {
-      toast.error(error);
+    if (!ok) {
+      toast.error(dict.contact.failure);
       return;
     }
 
-    toast.success(data);
+    toast.success(dict.contact.success);
     reset();
   };
 
@@ -53,18 +57,17 @@ export default function Contact() {
       viewport={{ once: true }}
     >
       <SectionHeading
-        heading="Get In Touch"
-        content="Have an idea, role, or project in mind? Reach out directly or send me a message here."
+        heading={dict.contact.heading}
+        content={dict.contact.content}
       />
 
       <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="border-border/60 bg-background/80 rounded-3xl border p-6 shadow-[0_10px_40px_rgba(0,0,0,0.04)] backdrop-blur sm:p-8">
           <h3 className="text-xl font-semibold tracking-tight">
-            Let’s build something solid
+            {dict.contact.cardTitle}
           </h3>
           <p className="text-muted-foreground mt-4 text-sm leading-7">
-            I’m open to software opportunities, collaborations, and product
-            conversations. You can contact me directly at:
+            {dict.contact.cardText}
           </p>
 
           <a
@@ -75,15 +78,14 @@ export default function Contact() {
           </a>
 
           <div className="text-muted-foreground mt-8 space-y-3 text-sm">
-            <div className="border-border/60 bg-muted/40 rounded-2xl border px-4 py-3">
-              Backend Development
-            </div>
-            <div className="border-border/60 bg-muted/40 rounded-2xl border px-4 py-3">
-              API & System Design
-            </div>
-            <div className="border-border/60 bg-muted/40 rounded-2xl border px-4 py-3">
-              Scalable Product Engineering
-            </div>
+            {dict.contact.facts.map((fact) => (
+              <div
+                key={fact}
+                className="border-border/60 bg-muted/40 rounded-2xl border px-4 py-3"
+              >
+                {fact}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -96,7 +98,8 @@ export default function Contact() {
               <input
                 type="email"
                 id="email"
-                placeholder="Your email"
+                placeholder={dict.contact.emailPlaceholder}
+                aria-label={dict.contact.emailPlaceholder}
                 {...register('email')}
                 className={cn(
                   'border-input bg-background/70 placeholder:text-muted-foreground focus-visible:ring-ring h-12 w-full rounded-2xl border px-4 text-sm outline-none transition focus-visible:ring-2',
@@ -105,7 +108,7 @@ export default function Contact() {
               />
               {errors.email?.message && (
                 <p className="text-destructive mt-2 text-sm">
-                  {errors.email?.message}
+                  {errorText(errors.email?.message)}
                 </p>
               )}
             </div>
@@ -113,7 +116,8 @@ export default function Contact() {
             <div>
               <textarea
                 id="message"
-                placeholder="Tell me about your project or message"
+                placeholder={dict.contact.messagePlaceholder}
+                aria-label={dict.contact.messagePlaceholder}
                 {...register('message')}
                 className={cn(
                   'border-input bg-background/70 placeholder:text-muted-foreground focus-visible:ring-ring min-h-[220px] w-full resize-none rounded-2xl border px-4 py-3 text-sm outline-none transition focus-visible:ring-2',
@@ -122,7 +126,7 @@ export default function Contact() {
               />
               {errors.message?.message && (
                 <p className="text-destructive mt-2 text-sm">
-                  {errors.message?.message}
+                  {errorText(errors.message?.message)}
                 </p>
               )}
             </div>
@@ -138,7 +142,7 @@ export default function Contact() {
                 <Loader className="size-4" />
               ) : (
                 <>
-                  Send message
+                  {dict.contact.send}
                   <Icons.arrowRight className="ml-2 size-4" />
                 </>
               )}

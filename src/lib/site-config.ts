@@ -1,6 +1,4 @@
 export const siteConfig = {
-  title: 'Ahmet Melih Temiz | Full Stack Developer',
-  description: "Hello, I'm Ahmet Melih. I am Full Stack Developer from Turkey",
   keywords: [
     'Ahmet Melih Temiz',
     'Ahmet Temiz',
@@ -59,6 +57,6 @@ export const siteConfig = {
     'REST API',
     'WebSockets',
   ],
-  url: process.env.SITE_URL || 'https://example.com',
+  url: process.env.SITE_URL || 'https://www.ahmetmelihtemiz.com',
   googleSiteVerificationId: process.env.GOOGLE_SITE_VERIFICATION_ID || '',
 };

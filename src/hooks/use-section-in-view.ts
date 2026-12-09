@@ -4,12 +4,12 @@ import { useInView } from 'react-intersection-observer';
 import { useActiveSection } from '@/components/active-section-provider';
 import type { SectionName } from '@/lib/types';
 
-export const useSectionInView = (
-  sectionName: SectionName,
-  threshold = 0.75
-) => {
+export const useSectionInView = (sectionName: SectionName) => {
+  // A section is "active" while it crosses the vertical middle of the
+  // viewport. Unlike a visibility-ratio threshold, this also works for
+  // sections taller than the screen (e.g. experience on mobile).
   const { ref, inView } = useInView({
-    threshold,
+    rootMargin: '-50% 0px -50% 0px',
   });
   const { setActiveSection, timeOfLastClick } = useActiveSection();
 
@@ -19,6 +19,10 @@ export const useSectionInView = (
         setActiveSection(sectionName);
       }
     };
+
+    // Also react when the section enters the middle line without a further
+    // scroll event (e.g. scrolling stopped right as it came into view).
+    handleScroll();
 
     window.addEventListener('scroll', handleScroll);
 

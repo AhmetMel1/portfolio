@@ -3,17 +3,19 @@
 import { useTheme } from 'next-themes';
 
 import { Button, ButtonProps } from '@/components/button';
+import { useI18n } from '@/components/i18n-provider';
 import { Icons } from '@/components/icons';
 
 export default function ThemeToggle({ className }: ButtonProps) {
   const { theme, setTheme } = useTheme();
+  const { dict } = useI18n();
 
   return (
     <Button
       className={className}
       variant="secondary"
       size="icon"
-      aria-label="theme toggle"
+      aria-label={dict.common.themeToggle}
       onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
     >
       <Icons.sun className="size-5 dark:hidden" />
