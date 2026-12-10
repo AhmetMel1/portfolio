@@ -19,17 +19,6 @@ export type YearMonth = { year: number; month?: number };
  */
 export const projectsData = [
   {
-    id: 'fline9',
-    kind: 'project',
-    image: '/projects/fline9.png',
-    title: 'FLine9',
-    technologies: ['Next.js', 'React', 'TypeScript', 'SEO'],
-    links: {
-      preview: 'https://fline9.com',
-      github: '',
-    },
-  },
-  {
     id: 'gormekLazim',
     kind: 'project',
     image: '/projects/gormek-lazim.png',
@@ -37,6 +26,17 @@ export const projectsData = [
     technologies: ['Node.js', 'TypeScript', 'iyzico', 'Trendyol API'],
     links: {
       preview: 'https://gormeklazim.com',
+      github: '',
+    },
+  },
+  {
+    id: 'fline9',
+    kind: 'project',
+    image: '/projects/fline9.png',
+    title: 'FLine9',
+    technologies: ['Next.js', 'React', 'TypeScript', 'SEO'],
+    links: {
+      preview: 'https://fline9.com',
       github: '',
     },
   },

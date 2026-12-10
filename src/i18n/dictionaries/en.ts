@@ -23,6 +23,7 @@ export const en = {
   common: {
     close: 'Close',
     themeToggle: 'Toggle theme',
+    backToTop: 'Back to top',
   },
 
   nav: {
@@ -63,11 +64,18 @@ export const en = {
   intro: {
     role: 'Full Stack Developer',
     photoAlt: 'Ahmet Melih Temiz',
-    tagline: 'I turn ideas into fast, reliable and scalable web products.',
+    tagline:
+      'I build scalable backends and fast web products with Node.js, NestJS, TypeScript and Next.js — from payment and order systems to real-time features.',
     letsTalk: 'Let’s talk',
     downloadCv: 'Download CV',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    stats: [
+      { value: '3+', label: 'years of experience' },
+      { value: '50+', label: 'backend modules shipped' },
+      { value: '280K+', label: 'products on the platform I build' },
+      { value: '~4,000', label: 'npm package downloads' },
+    ],
   },
 
   about: {
@@ -201,7 +209,7 @@ export const en = {
     heading: 'Selected Projects',
     content:
       'A few projects that reflect how I approach engineering, system design, and product quality.',
-    pastWork: 'Past Work',
+    pastWork: 'Previous company',
     pastWorkReason:
       'This project was developed during my time at a previous company, and it has been taken offline by the company. Due to legal reasons, the source code and content cannot be shared. You can view the former link of the project here',
     details: 'Details',
@@ -219,7 +227,7 @@ export const en = {
       },
       gormekLazim: {
         description:
-          'An e-commerce platform that focuses on user experience and includes many different services.',
+          'An e-commerce ecosystem of 5 platforms with 700+ stores and 280,000+ products; I designed and built 50+ backend modules, including order, payment and finance systems.',
       },
       pusula: {
         description:
@@ -310,7 +318,13 @@ export const en = {
     cardTitle: 'Let’s build something solid',
     cardText:
       'I’m open to software opportunities, collaborations, and product conversations. You can contact me directly at:',
-    facts: ['Istanbul, Türkiye', 'Open to remote'],
+    facts: [
+      'Istanbul, Türkiye',
+      'Open to full-time roles',
+      'Remote, hybrid or on-site',
+    ],
+    copyEmail: 'Copy email address',
+    copied: 'Email address copied!',
     emailPlaceholder: 'Your email',
     messagePlaceholder: 'Tell me about your project or message',
     send: 'Send message',

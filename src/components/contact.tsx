@@ -18,6 +18,8 @@ import { sendEmail } from '@/lib/email';
 import { formSchema, TFormErrorKey, TFormSchema } from '@/lib/form-schema';
 import { cn } from '@/lib/utils';
 
+const EMAIL = 'ahmet.melih0056@gmail.com';
+
 export default function Contact() {
   const { ref } = useSectionInView('contact');
   const { dict } = useI18n();
@@ -32,6 +34,18 @@ export default function Contact() {
   } = useForm<TFormSchema>({ resolver: zodResolver(formSchema) });
 
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      toast.success(dict.contact.copied);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   const onSubmit = async (values: TFormSchema) => {
     setLoading(true);
@@ -72,12 +86,27 @@ export default function Contact() {
             {dict.contact.cardText}
           </p>
 
-          <a
-            href="mailto:ahmet.melih0056@gmail.com"
-            className="text-brand mt-5 inline-flex items-center text-sm font-medium underline underline-offset-4"
-          >
-            ahmet.melih0056@gmail.com
-          </a>
+          <div className="mt-5 flex items-center gap-2">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="text-brand inline-flex items-center break-all text-sm font-medium underline underline-offset-4"
+            >
+              {EMAIL}
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-label={dict.contact.copyEmail}
+              title={dict.contact.copyEmail}
+              className="border-border/60 hover:bg-muted/80 text-muted-foreground hover:text-foreground inline-flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors"
+            >
+              {copied ? (
+                <Icons.check className="size-3.5" />
+              ) : (
+                <Icons.copy className="size-3.5" />
+              )}
+            </button>
+          </div>
 
           <div className="text-muted-foreground mt-8 space-y-3 text-sm">
             {dict.contact.facts.map((fact) => (

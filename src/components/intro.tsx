@@ -27,6 +27,7 @@ export default function Intro() {
         className="mb-8"
       >
         <Image
+          id="hero-photo"
           src="/ahmetmelihtemiz.webp"
           alt={dict.intro.photoAlt}
           width={224}
@@ -110,6 +111,25 @@ export default function Intro() {
           </a>
         </Button>
       </motion.div>
+
+      <motion.dl
+        initial={{ opacity: 0, y: 35 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="border-border/60 bg-background/60 mt-12 grid w-full max-w-3xl grid-cols-2 overflow-hidden rounded-2xl border sm:grid-cols-4"
+      >
+        {dict.intro.stats.map(({ value, label }) => (
+          <div
+            key={label}
+            className="border-border/60 flex flex-col-reverse gap-1 border-b border-r px-4 py-5 sm:border-b-0 [&:nth-child(2n)]:border-r-0 sm:[&:nth-child(2n)]:border-r sm:[&:nth-child(4n)]:border-r-0 [&:nth-child(n+3)]:border-b-0"
+          >
+            <dt className="text-muted-foreground text-xs leading-5">{label}</dt>
+            <dd className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </motion.dl>
     </section>
   );
 }

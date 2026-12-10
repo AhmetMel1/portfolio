@@ -9,6 +9,21 @@ import { useSectionInView } from '@/hooks/use-section-in-view';
 import { formatDateRange } from '@/i18n/format';
 import { experiencesData } from '@/lib/data';
 
+/** Matches figures like 50+, 7,500+, 280.000+ or 3 (not the 2 in "V2"). */
+const FIGURE = /(?<![\w.,])(\d(?:[\d.,]*\d)?\+?)/g;
+
+/** Renders a bullet with its figures in bold, so they stand out when skimming. */
+const highlightFigures = (text: string) =>
+  text.split(FIGURE).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="text-foreground font-semibold">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+
 export const Experience = () => {
   const { ref } = useSectionInView('experience');
   const { dict } = useI18n();
@@ -77,7 +92,7 @@ export const Experience = () => {
 
                 <ul className="text-muted-foreground marker:text-brand/60 mt-4 list-disc space-y-2 pl-9 text-sm leading-7 sm:pl-7">
                   {bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet}>{highlightFigures(bullet)}</li>
                   ))}
                 </ul>
               </motion.li>

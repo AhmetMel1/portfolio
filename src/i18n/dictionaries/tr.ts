@@ -15,6 +15,7 @@ export const tr: Dictionary = {
   common: {
     close: 'Kapat',
     themeToggle: 'Temayı değiştir',
+    backToTop: 'Başa dön',
   },
 
   nav: {
@@ -56,11 +57,17 @@ export const tr: Dictionary = {
     role: 'Full Stack Developer',
     photoAlt: 'Ahmet Melih Temiz',
     tagline:
-      'Fikirleri hızlı, güvenilir ve ölçeklenebilir web ürünlerine dönüştürüyorum.',
+      'Node.js, NestJS, TypeScript ve Next.js ile ölçeklenebilir backend sistemleri ve hızlı web ürünleri geliştiriyorum — ödeme ve sipariş sistemlerinden gerçek zamanlı özelliklere kadar.',
     letsTalk: 'Konuşalım',
     downloadCv: "CV'yi İndir",
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    stats: [
+      { value: '3+', label: 'yıllık deneyim' },
+      { value: '50+', label: 'geliştirdiğim backend modülü' },
+      { value: '280K+', label: 'geliştirdiğim platformdaki ürün' },
+      { value: '~4.000', label: 'npm paket indirmesi' },
+    ],
   },
 
   about: {
@@ -193,7 +200,7 @@ export const tr: Dictionary = {
     heading: 'Seçili Projeler',
     content:
       'Mühendisliğe, sistem tasarımına ve ürün kalitesine yaklaşımımı yansıtan birkaç proje.',
-    pastWork: 'Geçmiş İş',
+    pastWork: 'Önceki şirket',
     pastWorkReason:
       'Bu proje önceki bir şirkette çalıştığım dönemde geliştirildi ve şirket tarafından yayından kaldırıldı. Hukuki nedenlerle kaynak kodu ve içeriği paylaşılamıyor. Projenin eski bağlantısını aşağıdan görüntüleyebilirsiniz.',
     details: 'Detaylar',
@@ -211,7 +218,7 @@ export const tr: Dictionary = {
       },
       gormekLazim: {
         description:
-          'Kullanıcı deneyimine odaklanan ve birçok farklı hizmeti bir arada sunan bir e-ticaret platformu.',
+          "700+ mağaza ve 280.000+ ürüne sahip 5 platformlu bir e-ticaret ekosistemi; sipariş, ödeme ve finans sistemleri dâhil 50'den fazla backend modülünü tasarlayıp geliştirdim.",
       },
       pusula: {
         description:
@@ -296,7 +303,13 @@ export const tr: Dictionary = {
     cardTitle: 'Birlikte sağlam bir şey inşa edelim',
     cardText:
       'Yazılım fırsatlarına, iş birliklerine ve ürün görüşmelerine açığım. Bana doğrudan şu adresten ulaşabilirsiniz:',
-    facts: ['İstanbul, Türkiye', 'Uzaktan çalışmaya açık'],
+    facts: [
+      'İstanbul, Türkiye',
+      'Tam zamanlı pozisyonlara açık',
+      'Uzaktan, hibrit veya ofisten',
+    ],
+    copyEmail: 'E-posta adresini kopyala',
+    copied: 'E-posta adresi kopyalandı!',
     emailPlaceholder: 'E-posta adresiniz',
     messagePlaceholder: 'Projenizden bahsedin ya da mesajınızı yazın',
     send: 'Mesaj gönder',

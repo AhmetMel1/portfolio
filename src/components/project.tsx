@@ -63,12 +63,11 @@ export const Project = ({ project, index }: TProps) => {
       <article
         className={cn(
           cardClassName,
-          'relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_60px_rgba(0,0,0,0.08)]',
-          disabled && 'opacity-80'
+          'relative flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_60px_rgba(0,0,0,0.08)]'
         )}
       >
         {disabled && (
-          <span className="absolute right-4 top-4 z-10 rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-500">
+          <span className="border-border/60 bg-muted/70 text-muted-foreground absolute right-4 top-4 z-10 rounded-full border px-3 py-1 text-xs font-semibold">
             {dict.projects.pastWork}
           </span>
         )}

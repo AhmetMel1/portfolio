@@ -1,7 +1,9 @@
 import {
   ArrowRight,
   Briefcase,
+  Check,
   ChevronDown,
+  Copy,
   Download,
   ExternalLink,
   Github,
@@ -19,6 +21,8 @@ export const Icons = {
   githubOutline: Github,
   briefcase: Briefcase,
   chevronDown: ChevronDown,
+  copy: Copy,
+  check: Check,
   github: (props: LucideProps) => (
     <svg viewBox="0 0 24 24" {...props}>
       <path

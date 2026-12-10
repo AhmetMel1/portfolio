@@ -70,9 +70,36 @@ const RootLayout = ({ children, params }: PropsWithChildren<TParams>) => {
 
   const dict = getDictionary(params.lang);
 
+  // Structured data so search engines can show a rich result for the name.
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Ahmet Melih Temiz',
+    jobTitle: dict.intro.role,
+    description: dict.meta.description,
+    url: `${siteConfig.url}/${params.lang}`,
+    image: `${siteConfig.url}/ahmetmelihtemiz.webp`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Istanbul',
+      addressCountry: 'TR',
+    },
+    sameAs: [
+      'https://www.linkedin.com/in/ahmet-melih-temiz/',
+      'https://github.com/AhmetMel1',
+    ],
+    knowsAbout: dict.skills.categories
+      .filter(({ name }) => ['Backend', 'Frontend'].includes(name))
+      .flatMap(({ items }) => items),
+  };
+
   return (
     <html lang={params.lang} suppressHydrationWarning>
       <body className={cn('min-h-screen font-sans', fonts)}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <I18nProvider locale={params.lang} dict={dict}>
           <ThemeProvider attribute="class">
             <MotionProvider>
