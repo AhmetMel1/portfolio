@@ -120,6 +120,7 @@ export const projectsData = [
       github: '',
     },
     disabled: true,
+    demo: 'https://demo-exchange-tr.vercel.app',
   },
   {
     id: 'idoLaunchpad',

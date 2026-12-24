@@ -21,6 +21,7 @@ type TProject = (typeof projectsData)[number];
 type TProjectExt = TProject & {
   disabled?: boolean;
   coDeveloped?: boolean;
+  demo?: string;
 };
 
 type TProps = {
@@ -43,7 +44,7 @@ const fadeInAnimationVariants = {
 };
 
 export const Project = ({ project, index }: TProps) => {
-  const { id, image, title, technologies, links, disabled, coDeveloped } =
+  const { id, image, title, technologies, links, disabled, coDeveloped, demo } =
     project as TProjectExt;
   const { dict } = useI18n();
   const { description, downloads } = dict.projects.items[id];
@@ -129,6 +130,23 @@ export const Project = ({ project, index }: TProps) => {
                     >
                       {dict.projects.visitRelated}
                     </a>
+                    {demo && (
+                      <div className="border-border/60 mt-2 border-t pt-4">
+                        <p className="text-sm leading-7">
+                          {dict.projects.demoNote}
+                        </p>
+                        <Button asChild className="mt-4 rounded-xl px-5">
+                          <a
+                            href={demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Icons.preview className="mr-2 size-4" />
+                            {dict.projects.openDemo}
+                          </a>
+                        </Button>
+                      </div>
+                    )}
                   </DialogContent>
                 </Dialog>
               ) : (

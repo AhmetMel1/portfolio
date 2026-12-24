@@ -212,6 +212,9 @@ export const en = {
     pastWork: 'Previous company',
     pastWorkReason:
       'This project was developed during my time at a previous company, and it has been taken offline by the company. Due to legal reasons, the source code and content cannot be shared. You can view the former link of the project here',
+    demoNote:
+      'I prepared a demo of the V3 version of this project. It runs in the browser with live market prices; orders are simulated and no real money is used.',
+    openDemo: 'Open the live demo',
     details: 'Details',
     visitRelated: 'Visit related link',
     livePreview: 'Live Preview',

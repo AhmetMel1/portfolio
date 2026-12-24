@@ -203,6 +203,9 @@ export const tr: Dictionary = {
     pastWork: 'Önceki şirket',
     pastWorkReason:
       'Bu proje önceki bir şirkette çalıştığım dönemde geliştirildi ve şirket tarafından yayından kaldırıldı. Hukuki nedenlerle kaynak kodu ve içeriği paylaşılamıyor. Projenin eski bağlantısını aşağıdan görüntüleyebilirsiniz.',
+    demoNote:
+      'Projenin V3 sürümü için bir demo hazırladım. Tarayıcıda canlı piyasa fiyatlarıyla çalışır; emirler simüle edilir, gerçek para kullanılmaz.',
+    openDemo: 'Canlı demoyu aç',
     details: 'Detaylar',
     visitRelated: 'İlgili bağlantıyı ziyaret et',
     livePreview: 'Canlı Önizleme',
